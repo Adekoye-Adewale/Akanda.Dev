@@ -1,38 +1,64 @@
-import * as Contentful from "contentful";
+import * as Contentful from 'contentful';
 
-export const client = Contentful.createClient({
-    accessToken: process.env.CONTENTFUL_ACCESS_TOKEN,
-    space: process.env.CONTENTFUL_SPACE_ID,
-});
+export function getContentfulClient() {
+    const space = process.env.CONTENTFUL_SPACE_ID;
+    const accessToken = process.env.CONTENTFUL_ACCESS_TOKEN;
+
+    if (!space || !accessToken) {
+        return null;
+    }
+
+    return Contentful.createClient({
+        space,
+        accessToken,
+    });
+}
+
+export const client = getContentfulClient();
+
+export function sanitizeSlug(slug = '') {
+    return String(slug)
+        .replace(/%20/g, '-')
+        .replace(/%3A/g, '-')
+        .replace(/%3F/g, '-')
+        .replace(/[^a-zA-Z0-9-]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '')
+        .toLowerCase();
+}
 
 export const fetchContent = async () => {
+    const activeClient = getContentfulClient();
+    if (!activeClient) {
+        return {
+            entry: null,
+            blog: { items: [] },
+            portfolio: { items: [] },
+        };
+    }
+
     try {
-        const response = await client.getEntry(process.env.ENTRY_ID);
+        const entryPromise = process.env.ENTRY_ID
+            ? activeClient.getEntry(process.env.ENTRY_ID).catch(() => null)
+            : Promise.resolve(null);
 
-        const articleContents = await client.getEntries({ content_type: 'blog' });
-
-        const portfolioContents = await client.getEntries({ content_type: 'portfolio' });
+        const [entry, articleContents, portfolioContents] = await Promise.all([
+            entryPromise,
+            activeClient.getEntries({ content_type: 'blog' }),
+            activeClient.getEntries({ content_type: 'portfolio' }),
+        ]);
 
         return {
-            entry: response,
+            entry,
             blog: articleContents,
             portfolio: portfolioContents,
         };
     } catch (error) {
-        console.error("Error fetching content from Contentful:", error);
-        throw new Error("Content fetch failed");
+        console.error('Error fetching content from Contentful:', error);
+        return {
+            entry: null,
+            blog: { items: [] },
+            portfolio: { items: [] },
+        };
     }
-};
-
-export const getStaticProps = async () => {
-    const content = await fetchContent();
-
-    return {
-        props: {
-            entry: content.entry,
-            blog: content.blog,
-            portfolio: content.portfolio,
-        },
-        revalidate: 60,
-    };
 };

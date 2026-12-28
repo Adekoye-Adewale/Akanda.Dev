@@ -70,7 +70,7 @@ export default function TabContent({ img, text, link }) {
                     exit="exit"
                     transition={{ duration: .3 }}
                 >
-                    <Image {...img} style={styles}/>
+                    <Image {...img} alt={img.alt || 'Skill illustration'} style={styles}/>
                 </motion.div>
                 <motion.div 
                     key={link.title}

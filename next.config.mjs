@@ -7,7 +7,31 @@ const nextConfig = {
                 hostname: 'images.ctfassets.net',
             },
         ],
-      },
+    },
+    async redirects() {
+        return [
+            {
+                source: '/about',
+                destination: '/about-akanda',
+                permanent: true,
+            },
+            {
+                source: '/projects',
+                destination: '/website-development-projects',
+                permanent: true,
+            },
+            {
+                source: '/projects/:slug',
+                destination: '/website-development-projects/:slug',
+                permanent: true,
+            },
+            {
+                source: '/contact',
+                destination: '/contact-website-developer-in-lagos',
+                permanent: true,
+            },
+        ];
+    },
 };
 
 export default nextConfig;

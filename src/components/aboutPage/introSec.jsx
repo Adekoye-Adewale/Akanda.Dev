@@ -43,7 +43,7 @@ export default function IntroSec() {
                         }} 
                         className={style.intro__sec__img__wrap}
                     >
-                        <Image {...intro.img}/>
+                        <Image {...intro.img} alt={intro.img.alt || intro.title}/>
                     </motion.div>
                 </div>
             </FadeInLeft>

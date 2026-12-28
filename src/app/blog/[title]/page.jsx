@@ -1,89 +1,108 @@
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
 import { notFound } from 'next/navigation';
-import { client } from '@/app/api/contentful';
-import { SingleBlogPage } from '@/components/pages/blogPageContent'
-
-function sanitizeSlug(slug) {
-    return slug.replace(/%20/g, '-')
-               .replace(/%3A/g, '-') 
-               .replace(/%3F/g, '-')  
-               .replace(/[^a-zA-Z0-9-]/g, '-') 
-               .replace(/-+/g, '-')        
-               .replace(/^-|-$/g, '')
-               .toLowerCase();
-}
+import { getContentfulClient, sanitizeSlug } from '@/app/api/contentful';
+import { SingleBlogPage } from '@/components/pages/blogPageContent';
 
 const siteURL = process.env.NEXT_PUBLIC_SITE_URL || 'https://akanda.dev';
 
 export function processBlogContent(content) {
-    const fields = content?.fields;
-    const rawSlug = `${encodeURIComponent(fields?.title)}`;
+    const fields = content?.fields || {};
+    const rawSlug = `${encodeURIComponent(fields?.title || '')}`;
     const slug = fields?.slug || sanitizeSlug(rawSlug);
     const img = fields?.img;
     const blogCopy = fields?.content;
     const system = content?.sys?.id;
-    const seoContent = content?.sys;
-    const datePublished = new Date(fields?.datePublished).toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+    const seoContent = content?.sys || {};
+    const datePublished = fields?.datePublished
+        ? new Date(fields.datePublished).toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+          })
+        : '';
 
     return {
         id: system,
-        title: fields?.title,
+        title: fields?.title || 'Untitled Article',
         slug: `/blog/${slug}`,
-        type: fields?.type,
-        category: fields?.category,
-        articleSource: fields?.articleSource,
+        type: fields?.type || 'Article',
+        category: fields?.category || 'Engineering',
+        articleSource: fields?.articleSource || 'Akanda.Dev',
         sourceLink: fields?.sourceLink || `${siteURL}/blog/${slug}`,
         rawDatePublished: fields?.datePublished,
-        datePublished: datePublished,
+        datePublished,
         articleCopy: blogCopy,
-        img: img ? {
-            src: img.fields.file.url.replace('//', 'https://'),
-            alt: img.fields.description || '',
-            title: img.fields.title || '',
-            height: img.fields.file.details.image.height,
-            width: img.fields.file.details.image.width,
-        } : null,
+        img: img?.fields?.file?.url
+            ? {
+                  src: img.fields.file.url.startsWith('//')
+                      ? `https:${img.fields.file.url}`
+                      : img.fields.file.url,
+                  alt: img.fields.description || fields?.title || 'Article cover',
+                  title: img.fields.title || fields?.title || '',
+                  height: img.fields.file.details?.image?.height || 800,
+                  width: img.fields.file.details?.image?.width || 1200,
+              }
+            : null,
         content,
         seoContent: {
             datePublished: seoContent.createdAt,
             dateModified: seoContent.updatedAt,
-        }
+        },
     };
 }
 
 export async function generateStaticParams() {
-    const articleContents = await client.getEntries({ content_type: 'blog' });
-    const paths = articleContents.items.map((item) => ({
-        title: item.fields.slug
-    }));
+    const client = getContentfulClient();
+    if (!client) return [];
 
-    return paths;
+    try {
+        const articleContents = await client.getEntries({ content_type: 'blog' });
+        return articleContents.items
+            .map((item) => {
+                const slug =
+                    item.fields?.slug ||
+                    sanitizeSlug(encodeURIComponent(item.fields?.title || ''));
+                return slug ? { title: slug } : null;
+            })
+            .filter(Boolean);
+    } catch {
+        return [];
+    }
 }
 
-export async function getPost(params) {
-    const { title } = params;
+export async function getPost(resolvedParams) {
+    const { title } = resolvedParams;
+    const client = getContentfulClient();
+    if (!client) {
+        notFound();
+        return null;
+    }
+
     const articleContents = await client.getEntries({
         content_type: 'blog',
-        'fields.slug': title,
     });
-    
-    const blogContent = articleContents.items.find(
-        (item) => item.fields.slug === title
-    );
+
+    const blogContent = articleContents.items.find((item) => {
+        const candidateSlug =
+            item.fields?.slug ||
+            sanitizeSlug(encodeURIComponent(item.fields?.title || ''));
+        return candidateSlug === title;
+    });
 
     if (!blogContent) {
         notFound();
-        return null; 
+        return null;
     }
 
     return processBlogContent(blogContent);
 }
 
 function extractTextFromReactComponents(components) {
+    if (!components) return '';
     let textContent = '';
     let skipFirstH2 = true;
 
     const extractText = (component) => {
+        if (!component) return;
         if (typeof component === 'string') {
             textContent += component;
         } else if (Array.isArray(component)) {
@@ -97,30 +116,36 @@ function extractTextFromReactComponents(components) {
         }
     };
 
-    components.forEach(extractText);
+    const list = Array.isArray(components) ? components : [components];
+    list.forEach(extractText);
     return textContent;
 }
 
-export async function generateMetadata({ params }) {
-    const post = await getPost(params);
+export async function buildBlogSeo(resolvedParams) {
+    const post = await getPost(resolvedParams);
 
     if (!post) {
         return {
-            title: 'Blog Not Found',
-            description: 'The requested blog page could not be found.',
+            metadata: {
+                title: 'Article Not Found | Akanda.Dev',
+                description: 'The requested article could not be found.',
+            },
+            schema: null,
         };
     }
 
     const { title, slug, img, seoContent, articleCopy } = post;
-    const contentComponents = documentToReactComponents(articleCopy);
+    const contentComponents = articleCopy
+        ? documentToReactComponents(articleCopy)
+        : [];
     const contentText = extractTextFromReactComponents(contentComponents);
     let description = contentText.slice(0, 157);
     if (contentText.length > 157) {
-        description += '...'; 
-    };
+        description += '...';
+    }
 
     const metadata = {
-        title,
+        title: `${title} | Adekoye Adewale (Akanda.Dev)`,
         description,
         alternates: {
             canonical: `${siteURL}${slug}`,
@@ -130,73 +155,85 @@ export async function generateMetadata({ params }) {
             description,
             url: `${siteURL}${slug}`,
             type: 'article',
-            article: {
-                publishedTime: seoContent.datePublished,
-            },
-            images: img ? [
-                {
-                    url: img.src,
-                    alt: img.alt,
-                    width: img.width,
-                    height: img.height,
-                }
-            ] : [],
+            publishedTime: seoContent.datePublished,
+            modifiedTime: seoContent.dateModified,
+            images: img
+                ? [
+                      {
+                          url: img.src,
+                          alt: img.alt,
+                          width: img.width,
+                          height: img.height,
+                      },
+                  ]
+                : [],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            site: '@adekoye_adewale',
+            creator: '@adekoye_adewale',
+            title,
+            description,
+            images: img ? [img.src] : [],
         },
     };
 
     const schema = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": `${siteURL}${slug}`
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${siteURL}${slug}`,
         },
-        "headline": title,
-        "image": img ? `${siteURL}${img.src}` : undefined,
-        "datePublished": seoContent.datePublished,
-        "dateModified": seoContent.dateModified,
-        "author": {
-            "@type": "Person",
-            "name": "Adekoye Adewale"
+        headline: title,
+        image: img ? img.src : `${siteURL}/akanda_dev.png`,
+        datePublished: seoContent.datePublished,
+        dateModified: seoContent.dateModified,
+        author: {
+            '@type': 'Person',
+            name: 'Adekoye Adewale',
+            url: siteURL,
         },
-        "publisher": {
-            "@type": "Organization",
-            "name": "Akanda Dev",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://akanda.netlify.app/_next/image?url=%2Fakanda_dev.png&w=96&q=75"
-            }
+        publisher: {
+            '@type': 'Organization',
+            name: 'Akanda.Dev',
+            logo: {
+                '@type': 'ImageObject',
+                url: `${siteURL}/akanda_dev.png`,
+            },
         },
-        "description": description,
-        "articleBody": contentText,
+        description,
+        articleBody: contentText,
     };
 
-    return {
-        ...metadata,
-        schema,
-    };
+    return { metadata, schema, post };
+}
+
+export async function generateMetadata({ params }) {
+    const resolvedParams = await params;
+    const { metadata } = await buildBlogSeo(resolvedParams);
+    return metadata;
 }
 
 export default async function BlogPage({ params }) {
-    const post = await getPost(params);
-
-    const allArticlesResponse = await client.getEntries({ content_type: 'blog' });
-    const allArticles = allArticlesResponse.items.map(processBlogContent);
- 
-    const relatedArticles = allArticles.filter(
-         (content) => content.category === post.category && content.id !== post.id
-    );
+    const resolvedParams = await params;
+    const post = await getPost(resolvedParams);
 
     if (!post) {
         return notFound();
     }
 
+    const client = getContentfulClient();
+    const allArticlesResponse = client
+        ? await client.getEntries({ content_type: 'blog' })
+        : { items: [] };
+    const allArticles = allArticlesResponse.items.map(processBlogContent);
+
+    const relatedArticles = allArticles.filter(
+        (content) => content.category === post.category && content.id !== post.id
+    );
+
     return (
-        <>
-            <SingleBlogPage 
-                params={post}
-                relatedArticles={relatedArticles}
-            />
-        </>
-    )
+        <SingleBlogPage params={post} relatedArticles={relatedArticles} />
+    );
 }

@@ -1,12 +1,7 @@
-import Cards from './cards'
-import { worksList } from '@/webContents/portfolioPageCopy';
+import Cards from './cards';
+import { getPortfolioWorksList } from '@/webContents/portfolioPageCopy';
 
 export default async function PortfolioLists() {
-    return (
-        <>
-            <Cards 
-                CardList={worksList}
-            />
-        </>
-    )
+    const worksList = await getPortfolioWorksList();
+    return <Cards CardList={worksList} />;
 }

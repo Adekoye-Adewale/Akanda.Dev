@@ -1,49 +1,50 @@
 export const Akanda = {
-    subIntro: `Big Talent, Great Mind`,
-    intro: `Meet Adekoye Adewale, Website Developer and SEO Expert in Lagos, Nigeria`,
-    body: `With a passion for crafting exceptional digital experiences, Adekoye Adewale pka Akanda.Dev is your go-to partner for all things website development and design. Since 2019, He has been dedicated to helping businesses thrive in the digital space through innovative solutions and unmatched expertise.`,
-    quote: `Driven by a desire for excellence, I go above and beyond to ensure that each project I undertake exceeds expectations. From meticulous attention to detail to staying abreast of the latest industry trends, I pride myself on delivering results that truly make a difference for my clients.`,
-    secTwoTitle: `Akanda.Dev is always ready to develop your idea`,
-    secTwoBody: `For every website and application, Akanda combines a creative approach with an understanding of the industry on a business level. He implements tailor-made technology solutions in every project to fulfill each client's business goals.`,
+    subIntro: 'Senior Full-Stack Engineer · Technical Lead · Platform Architect',
+    intro: 'Meet Adekoye Adewale — Architecting Security-First Web Platforms & AI Systems',
+    body: 'I am Adekoye Adewale (Akanda.Dev), a Senior Full-Stack Software Engineer, Technical Lead, and Platform Architect with 7+ years of experience owning revenue-critical software end-to-end. I specialize in enterprise ERPs, peer-to-peer fintech marketplaces, multi-brand design systems, decoupled headless storefronts, and multi-LLM AI automation.',
+    quote: 'I build software where security boundaries, financial idempotency, and sub-second user experience are non-negotiable—pairing clean data modeling and automated Playwright E2E pipelines with deterministic React 19 interfaces.',
+    secTwoTitle: 'Ready to architect and ship your hardest platform challenges',
+    secTwoBody: 'Whether leading multi-portal enterprise systems or consulting for high-growth international brands, I bridge product strategy and deep systems engineering—delivering measurable gains in conversion, reliability, and engineering velocity.',
     alwaysReady: {
-        title: `Akanda.Dev is always ready to develop your idea`,
+        title: 'Engineered for security, speed, and measurable business outcomes',
         img: {
-            src: `/images/Akanda-dev-is-always-ready-to-develop-your-idea.png`,
-            alt: `Akanda.Dev is always ready to develop your idea`,
-            title: `Akanda.Dev is always ready to develop your idea`,
-            width: `1000`,
-            height: `616`,
+            src: '/images/Akanda-dev-is-always-ready-to-develop-your-idea.png',
+            alt: 'Adekoye Adewale — Senior Full-Stack Software Engineer & Platform Architect',
+            title: 'Adekoye Adewale — Akanda.Dev',
+            width: 1000,
+            height: 616,
         },
-        subTitle: `Specializing in creating exceptional digital experiences, Adekoye Adewale is the top pick for all of your website design and development needs.`,
-    }
-}
+        subTitle:
+            'Currently serving as Lead Software Engineer & E-Commerce Platform Manager at Majeurs Holdings while taking on selective platform architecture and consulting engagements via akanda.dev.',
+    },
+};
 
 export const Hobby = {
-    title: `Akanda Likes a Few Things Outside Solving Your Problems.`,
+    title: 'Outside Architecting Production Systems.',
     interest: [
         {
-            label: `Gaming🎮`,
-            body: `E Football, Fifa, Fortnite, Football Manager, Candy Crush, and GTA`,
+            label: 'Gaming🎮',
+            body: 'eFootball, EA FC, Fortnite, Football Manager, and GTA',
         },
         {
-            label: `Music🎶`,
-            body: `HipHop, AfroBeats, Salsa, RnB, and Reggae`,
+            label: 'Music🎶',
+            body: 'Afrobeats, Hip-Hop, Salsa, R&B, and Reggae',
         },
         {
-            label: `Movie🍿`,
-            body: `Crime Thriller, Mystery, SuperHeros, Actions, War, Prison Beak is the greatess Tv show of all time`,
+            label: 'Movies & TV🍿',
+            body: 'Crime Thrillers, Mystery, Action, and classic series marathons',
         },
         {
-            label: `Surfing the internet🧑🏾‍💻`,
-            body: `Twitter, Reading Blogs, YouTube is Home`,
+            label: 'Deep Tech Reading🧑🏾‍💻',
+            body: 'Systems architecture blogs, engineering postmortems, X, and YouTube',
         },
         {
-            label: `Sport🏐`,
-            body: `Manchester United because my blood is RED🩸`,
+            label: 'Football⚽',
+            body: 'Manchester United supporter through every season',
         },
         {
-            label: `Being Alone😎`,
-            body: `Best Friend with Everyone Regardless`,
+            label: 'Quiet Focus😎',
+            body: 'Recharging solo while staying collaborative with great teams',
         },
-    ]
-}
+    ],
+};

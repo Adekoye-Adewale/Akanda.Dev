@@ -1,108 +1,139 @@
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
 import { notFound } from 'next/navigation';
-import { client } from '@/app/api/contentful';
+import { getContentfulClient, sanitizeSlug } from '@/app/api/contentful';
 import SingleProjectPage from '@/components/pages/PortfolioPageComponents/singleProjectPage';
 
 const siteURL = process.env.NEXT_PUBLIC_SITE_URL || 'https://akanda.dev';
 
 export function processWorksContent(content) {
-    const fields = content?.fields;
+    const fields = content?.fields || {};
     const img = fields?.projectPreview;
     const system = content?.sys?.id;
-    const rawSlug = `${encodeURIComponent(fields?.brandName)}`;
-    const projectTechnologies = fields?.projectTechnologies;
+    const rawSlug = `${encodeURIComponent(fields?.brandName || '')}`;
+    const projectTechnologies = fields?.projectTechnologies || [];
     const datePublished = content?.sys?.createdAt;
     const lastUpdate = content?.sys?.updatedAt;
-    const slug = fields?.slug || rawSlug.replace(/%20/g, '-')
-                        .replace(/%3A/g, '-') 
-                        .replace(/%3F/g, '-')  
-                        .replace(/[^a-zA-Z0-9-]/g, '-') 
-                        .replace(/-+/g, '-')        
-                        .replace(/^-|-$/g, '')
-                        .toLowerCase();
-    const projectDate = new Date(fields?.projectYear).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
-    const projectYear = new Date(fields?.projectYear);
-    const processedImg = img ? {
-        src: img.fields.file.url.replace('//', 'https://'),
-        alt: img.fields.description || '',
-        title: img.fields.title || '',
-        height: img.fields.file.details.image.height,
-        width: img.fields.file.details.image.width,
-    } : null;
-    const processedImgList = fields?.imgList?.map(image => ({
-        id: image.sys.id,
-        src: image.fields.file.url.replace('//', 'https://'),
-        alt: image.fields.description || '',
-        title: image.fields.title || '',
-        height: image.fields.file.details.image.height || '1100',
-        width: image.fields.file.details.image.width || '1500',
-    })) || [];
+    const slug = fields?.slug || sanitizeSlug(rawSlug);
+    const projectDate = fields?.projectYear
+        ? new Date(fields.projectYear).toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'short',
+          })
+        : '';
+    const projectYear = fields?.projectYear
+        ? new Date(fields.projectYear)
+        : new Date(0);
+
+    const processedImg = img?.fields?.file?.url
+        ? {
+              src: img.fields.file.url.startsWith('//')
+                  ? `https:${img.fields.file.url}`
+                  : img.fields.file.url,
+              alt: img.fields.description || fields?.brandName || 'Project preview',
+              title: img.fields.title || fields?.brandName || '',
+              height: img.fields.file.details?.image?.height || 800,
+              width: img.fields.file.details?.image?.width || 1200,
+          }
+        : null;
+
+    const processedImgList =
+        fields?.imgList
+            ?.filter((image) => image?.fields?.file?.url)
+            .map((image) => ({
+                id: image.sys.id,
+                src: image.fields.file.url.startsWith('//')
+                    ? `https:${image.fields.file.url}`
+                    : image.fields.file.url,
+                alt: image.fields.description || fields?.brandName || 'Project gallery image',
+                title: image.fields.title || fields?.brandName || '',
+                height: image.fields.file.details?.image?.height || 1100,
+                width: image.fields.file.details?.image?.width || 1500,
+            })) || [];
 
     return {
         id: system,
-        title: fields?.brandName,
-        industry: fields?.industry,
-        summary: fields?.summary,
+        title: fields?.brandName || 'Untitled Project',
+        industry: fields?.industry || '',
+        summary: fields?.summary || '',
         status: fields?.status,
         date: projectYear,
         projectYear: projectDate,
-        type: fields?.projectCategory,
-        link: fields?.projectLink,
-        agency: fields?.agency,
-        serviceProvided: fields?.serviceProvided,
+        type: fields?.projectCategory || 'Platform Architecture',
+        projectFramework: fields?.projectFramework || '',
+        link: fields?.projectLink || '/',
+        agency: fields?.agency || 'Akanda.Dev',
+        serviceProvided: fields?.serviceProvided || '',
         objectiveSummary: fields?.objectiveSummary,
-        mainService: fields?.mainService,
+        mainService: fields?.mainService || '',
         mainDescription: fields?.mainDescription,
-        techList: fields?.techList,
+        techList: fields?.techList || [],
         img: processedImg,
         slug: {
             href: `/website-development-projects/${slug}`,
-            title: fields?.brandName,
+            title: fields?.brandName || 'Project Details',
         },
         imgList: processedImgList,
-        projectTechnologies: projectTechnologies,
+        projectTechnologies,
         seoContent: {
             datePublished,
             lastUpdate,
-        }
+        },
     };
 }
 
 export async function generateStaticParams() {
-    const pageContents = await client.getEntries({ content_type: 'portfolio' });
-    const paths = pageContents.items.map((item) => ({
-        slug: item.fields.brandName.replace(/[^a-zA-Z0-9-]/g, '-').toLowerCase()
-    }));
-    // console.log("PaQway", pageContents.items);
-    return paths;
+    const client = getContentfulClient();
+    if (!client) return [];
+
+    try {
+        const pageContents = await client.getEntries({ content_type: 'portfolio' });
+        return pageContents.items
+            .map((item) => {
+                const slug =
+                    item.fields?.slug ||
+                    sanitizeSlug(encodeURIComponent(item.fields?.brandName || ''));
+                return slug ? { slug } : null;
+            })
+            .filter(Boolean);
+    } catch {
+        return [];
+    }
 }
 
-export async function getWorks(params) {
-    const { slug } = params;
-    const pageContents = await client.getEntries({
-        content_type: 'portfolio',
-        // 'fields.slug': slug,
-    });
-    
-    const projects = pageContents.items.find(
-        (item) => item.fields.slug === slug
-    );
-
-    // console.log("PaQway", projects.sys);
-
-    if (!projects) {
+export async function getWorks(resolvedParams) {
+    const { slug } = resolvedParams;
+    const client = getContentfulClient();
+    if (!client) {
         notFound();
-        return null; 
+        return null;
     }
 
-    return processWorksContent(projects);
+    const pageContents = await client.getEntries({
+        content_type: 'portfolio',
+    });
+
+    const project = pageContents.items.find((item) => {
+        const candidateSlug =
+            item.fields?.slug ||
+            sanitizeSlug(encodeURIComponent(item.fields?.brandName || ''));
+        return candidateSlug === slug;
+    });
+
+    if (!project) {
+        notFound();
+        return null;
+    }
+
+    return processWorksContent(project);
 }
 
 function extractTextFromReactComponents(components) {
+    if (!components) return '';
     let textContent = '';
     let skipFirstH2 = true;
 
     const extractText = (component) => {
+        if (!component) return;
         if (typeof component === 'string') {
             textContent += component;
         } else if (Array.isArray(component)) {
@@ -116,100 +147,115 @@ function extractTextFromReactComponents(components) {
         }
     };
 
-    components.forEach(extractText);
+    const list = Array.isArray(components) ? components : [components];
+    list.forEach(extractText);
     return textContent;
 }
 
-export async function generateMetadata({ params }) {
-    const work = await getWorks(params);
+export async function buildProjectSeo(resolvedParams) {
+    const work = await getWorks(resolvedParams);
 
     if (!work) {
         return {
-            title: 'Project Not Found',
-            description: 'The requested project page could not be found.',
+            metadata: {
+                title: 'Project Not Found | Akanda.Dev',
+                description: 'The requested project case study could not be found.',
+            },
+            schema: null,
         };
     }
 
     const { title, summary, slug, img, agency, seoContent, mainDescription } = work;
-    const contentComponents = documentToReactComponents(mainDescription);
-    const contentText = extractTextFromReactComponents(contentComponents);
+    const contentComponents = mainDescription
+        ? documentToReactComponents(mainDescription)
+        : [];
+    const contentText = extractTextFromReactComponents(contentComponents) || summary || '';
     let description = contentText.slice(0, 157);
     if (contentText.length > 157) {
-        description += '...'; 
-    };
+        description += '...';
+    }
+
+    const canonicalUrl = `${siteURL}${slug?.href}`;
 
     const metadata = {
-        title,
+        title: `${title} — Case Study | Adekoye Adewale (Akanda.Dev)`,
         description,
         alternates: {
-            canonical: `${siteURL}${slug?.href}`,
+            canonical: canonicalUrl,
         },
         openGraph: {
             title,
             description,
-            url: `${siteURL}${slug?.href}`,
+            url: canonicalUrl,
             type: 'article',
-            article: {
-                publishedTime: seoContent?.datePublished,
-                modifiedTime: seoContent?.lastUpdate,
-            },
-            images: img ? [
-                {
-                    url: img.src,
-                    alt: img.alt,
-                    width: img.width,
-                    height: img.height,
-                }
-            ] : [],
+            publishedTime: seoContent?.datePublished,
+            modifiedTime: seoContent?.lastUpdate,
+            images: img
+                ? [
+                      {
+                          url: img.src,
+                          alt: img.alt,
+                          width: img.width,
+                          height: img.height,
+                      },
+                  ]
+                : [],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            site: '@adekoye_adewale',
+            creator: '@adekoye_adewale',
+            title,
+            description,
+            images: img ? [img.src] : [],
         },
     };
 
     const schema = {
-        "@context": "https://schema.org",
-        "@type": "Project",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": `${siteURL}${slug}`,
-            "description": summary,
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonicalUrl,
+            description: summary,
         },
-        "headline": title,
-        "image": img ? `${siteURL}${img.src}` : undefined,
-        "datePublished": seoContent?.datePublished,
-        "dateModified": seoContent?.lastUpdate,
-        "author": {
-            "@type": "Person",
-            "name": "Adekoye Adewale"
+        headline: title,
+        image: img ? img.src : `${siteURL}/akanda_dev.png`,
+        datePublished: seoContent?.datePublished,
+        dateModified: seoContent?.lastUpdate,
+        author: {
+            '@type': 'Person',
+            name: 'Adekoye Adewale',
+            url: siteURL,
         },
-        "publisher": {
-            "@type": "Organization",
-            "name": agency,
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://akanda.netlify.app/_next/image?url=%2Fakanda_dev.png&w=96&q=75" 
-            }
+        publisher: {
+            '@type': 'Organization',
+            name: agency || 'Akanda.Dev',
+            logo: {
+                '@type': 'ImageObject',
+                url: `${siteURL}/akanda_dev.png`,
+            },
         },
-        "brand": title,
-        "description": description
+        brand: title,
+        description,
     };
 
-    return {
-        ...metadata,
-        schema,
-    };
+    return { metadata, schema, work };
+}
+
+export async function generateMetadata({ params }) {
+    const resolvedParams = await params;
+    const { metadata } = await buildProjectSeo(resolvedParams);
+    return metadata;
 }
 
 export default async function ProjectPage({ params }) {
-    const page = await getWorks(params);
+    const resolvedParams = await params;
+    const page = await getWorks(resolvedParams);
 
     if (!page) {
         return notFound();
     }
 
-    return (
-        <>
-            <SingleProjectPage 
-                params={page}
-            />
-        </>
-    )
+    return <SingleProjectPage params={page} />;
 }

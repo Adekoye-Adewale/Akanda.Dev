@@ -35,7 +35,7 @@ export default function Hero({ img, title, status, year, agency }) {
                 }}
                 className={`${style.hero__img__wrap} drag`}
             >
-                <Image {...img}/>
+                {img && <Image {...img} alt={img.alt || title || 'Project hero image'}/>}
             </motion.div>
             <div 
                 className={style.hero__copy__wrap}

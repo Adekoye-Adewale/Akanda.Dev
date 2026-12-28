@@ -1,87 +1,87 @@
 export const projectTypeOptions = [
     {
-        value: `portfolio`,
-        label: `Portfolio Website`,
+        value: 'erpPlatform',
+        label: 'Enterprise ERP / Internal Operations Platform',
     },
     {
-        value: `blog`,
-        label: `Blog Site`,
+        value: 'fintechMarketplace',
+        label: 'Fintech / Peer-to-Peer / Multi-Vendor Marketplace',
     },
     {
-        value: `corporate`,
-        label: `Corporate Website`,
+        value: 'headlessMigration',
+        label: 'Headless CMS / E-Commerce Migration (Next.js + Sanity/Contentful)',
     },
     {
-        value: `ecommerce`,
-        label: `eCommerce`,
+        value: 'designSystem',
+        label: 'Multi-Brand Design System & Developer Tooling',
     },
     {
-        value: `realEstate`,
-        label: `Real Estate`,
+        value: 'aiAutomation',
+        label: 'Multi-LLM AI Automation & Vision Workflows',
     },
     {
-        value: `banking`,
-        label: `Banking`,
+        value: 'corporate',
+        label: 'High-Performance Corporate / Marketing Platform',
     },
     {
-        value: `other`,
-        label: `Other`,
+        value: 'other',
+        label: 'Technical Advisory / Custom Architecture',
     },
 ];
 
 export const budgetOptions = [
     {
-        value: `99To999`,
-        label: `$99 to $999`,
+        value: '1000To4999',
+        label: '$1,000 to $4,999',
     },
     {
-        value: `1000To4999`,
-        label: `$1,000 to $4,999`,
+        value: '5000To9999',
+        label: '$5,000 to $9,999',
     },
     {
-        value: `5000To9999`,
-        label: `$5,000 to $9,999`,
+        value: '10000To24999',
+        label: '$10,000 to $24,999',
     },
     {
-        value: `moreThan10000`,
-        label: `more Than $10,000`,
+        value: 'moreThan25000',
+        label: '$25,000+',
     },
 ];
 
 export const businessOnlineOptions = [
     {
-        value: `website`,
-        label: `Yes, I have a Website`,
+        value: 'existingPlatform',
+        label: 'Yes, an existing web app or monolithic site',
     },
     {
-        value: `socialMedia`,
-        label: `Yes, using a social media account`,
+        value: 'website',
+        label: 'Yes, a marketing or e-commerce website',
     },
     {
-        value: `listingSite`,
-        label: `Yes, using a listing site`,
+        value: 'socialMedia',
+        label: 'Yes, via social channels or third-party marketplaces',
     },
     {
-        value: `no`,
-        label: `No`,
+        value: 'no',
+        label: 'No, launching a new product from scratch',
     },
 ];
 
 export const startTimingOptions = [
     {
-        value: `rightNow`,
-        label: `As soon as right now`,
+        value: 'rightNow',
+        label: 'Immediately',
     },
     {
-        value: `1-2weeks`,
-        label: `In a week or 2 weeks time`,
+        value: '1-2weeks',
+        label: 'Within 1 to 2 weeks',
     },
     {
-        value: `fewMonths`,
-        label: `In few months time`,
+        value: 'fewMonths',
+        label: 'Within 1 to 3 months',
     },
     {
-        value: `notSure`,
-        label: `Not so sure for now`,
+        value: 'notSure',
+        label: 'Exploring scope & timeline',
     },
 ];
