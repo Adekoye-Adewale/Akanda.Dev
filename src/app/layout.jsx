@@ -9,7 +9,7 @@ const siteURL = process.env.NEXT_PUBLIC_SITE_URL || 'https://akanda.dev';
 export const metadata = {
     metadataBase: new URL(siteURL),
     title: {
-        default: 'Adekoye Adewale (Akanda.Dev) — Senior Full-Stack Engineer & Platform Architect',
+        default: 'Adekoye Adewale (Akanda.Dev) | Senior Full-Stack Engineer & Platform Architect',
         template: '%s | Adekoye Adewale (Akanda.Dev)',
     },
     description:
@@ -20,7 +20,7 @@ export const metadata = {
         canonical: '/',
     },
     openGraph: {
-        title: 'Adekoye Adewale (Akanda.Dev) — Senior Full-Stack Engineer & Platform Architect',
+        title: 'Adekoye Adewale (Akanda.Dev) | Senior Full-Stack Engineer & Platform Architect',
         description:
             'Engineering security-first enterprise ERPs, fintech marketplaces, zero-dependency design systems, headless e-commerce, and multi-LLM AI automation.',
         siteName: 'Akanda.Dev',
@@ -29,7 +29,7 @@ export const metadata = {
                 url: 'https://images.ctfassets.net/ago9pp4p48sn/25qMJOooHhY6LAWH1r4npa/63f73c409dc32c12f63ad7c8321aeb30/opengraph-image.png.png',
                 width: 800,
                 height: 400,
-                alt: 'Adekoye Adewale — Akanda.Dev Profile Card',
+                alt: 'Adekoye Adewale, Akanda.Dev Profile Card',
             },
         ],
         type: 'website',
@@ -40,7 +40,7 @@ export const metadata = {
         card: 'summary_large_image',
         site: '@adekoye_adewale',
         creator: '@adekoye_adewale',
-        title: 'Adekoye Adewale (Akanda.Dev) — Senior Full-Stack Engineer & Platform Architect',
+        title: 'Adekoye Adewale (Akanda.Dev) | Senior Full-Stack Engineer & Platform Architect',
         description:
             'Engineering security-first enterprise ERPs, fintech marketplaces, design systems, and multi-LLM AI automation.',
     },
