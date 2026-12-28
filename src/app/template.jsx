@@ -1,35 +1,37 @@
-'use client'
-import React, {useState, useEffect} from 'react'
-import Lenis from 'lenis'
-import Loading from './_loading/loading'
+'use client';
+import React, { useState, useCallback } from 'react';
+import Lenis from 'lenis';
+import Loading from './_loading/loading';
 
 export default function Template({ children }) {
+    const [ready, setReady] = useState(false);
 
-    const [loading, setLoading] = useState(false)
- 
-    useEffect(() => {
-        setTimeout(() => setLoading(true), 7000);
-    }, [])
+    const mountRef = useCallback((node) => {
+        if (!node) return;
 
-    useEffect(() => {
-        const lenis = new Lenis()
+        const lenis = new Lenis();
+        let rafId = 0;
 
-        function raf(time) {
-            lenis.raf(time)
-                requestAnimationFrame(raf)
-        }
+        const raf = (time) => {
+            lenis.raf(time);
+            rafId = requestAnimationFrame(raf);
+        };
+        rafId = requestAnimationFrame(raf);
 
-        requestAnimationFrame(raf)
-    }, [])
+        const readyTimer = setTimeout(() => {
+            setReady(true);
+        }, 7000);
 
-    return <>
-            {loading ? (
-                <>
-                    {children}
-                </>
-            ) : (
-                <Loading/>
-            )}
-            
-        </>
+        return () => {
+            cancelAnimationFrame(rafId);
+            lenis.destroy();
+            clearTimeout(readyTimer);
+        };
+    }, []);
+
+    return (
+        <div ref={mountRef} style={{ contents: 'unset' }}>
+            {ready ? children : <Loading />}
+        </div>
+    );
 }

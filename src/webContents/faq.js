@@ -1,28 +1,27 @@
 export const FAQ = [
     {
         title: 'q1',
-        question: `What services does Akanda offer?`,
-        answer: `Akanda offers a variety of services, but his main areas of focus are web design and development, mobile applications, digital transformation consulting services, and SEO. Some other services include content marketing, branding, and graphic design.`,
+        question: 'What platforms and engineering engagements do you specialize in?',
+        answer: 'I architect and deliver security-first enterprise ERPs, peer-to-peer and multi-vendor fintech marketplaces, multi-brand design systems and CLI tooling, headless e-commerce migrations (Next.js 16, Sanity, Contentful, WooCommerce), and multi-LLM AI automation workflows.',
     },
     {
         title: 'q2',
-        question: `Do you offer e-commerce web design?`,
-        answer: `Yes, I definitely offer e-commerce website design and development services. I also specialize in creating and refining websites on Shopify or WordPress with the basic support of an on-site SEO service.`,
+        question: 'Can you migrate a live WordPress or WooCommerce site to Headless Next.js without losing SEO rankings?',
+        answer: 'Yes. I execute zero-downtime migrations to Next.js 16 and React 19 backed by Sanity, Contentful, or headless commerce APIs—preserving 100% URL slug parity, 301/308 redirect maps, JSON-LD structured data, Consent Mode v2 analytics, and 94+ mobile PageSpeed scores.',
     },
     {
         title: 'q3',
-        question: 'Do you offer SEO services?',
-        answer: `Yes, I offer a range of SEO packages designed to meet your needs. My packages include strategies for both on-page and off-page optimization, such, as content creation, optimizing your web pages, building quality backlinks, and more. Whether you prefer my packages or need a customized solution, I am ready to assist you. Feel free to reach out to me today to discuss your requirements and begin enhancing your visibility.`,
+        question: 'How do you approach application security, payments, and financial integrity?',
+        answer: 'Every system follows defense-in-depth principles: zero direct browser-to-database exposure, multi-layer RBAC with PostgreSQL Row-Level Security, step-up TOTP 2FA, AES-256-GCM secret boxes, and idempotent payout/checkout engines across Stripe Connect, Paystack, and Flutterwave.',
     },
-    {    
+    {
         title: 'q4',
-        question: `How long will a web development project take?`,
-        answer: `Typically, my websites are completed within a timeframe of 2 to 10 weeks. However, I ensure that I have the capacity for projects before accepting them to ensure your project will never be placed in a waiting queue.`,
+        question: 'What is a typical delivery timeline for a project?',
+        answer: 'Focused performance overhauls, headless marketing sites, or design system foundations typically ship in 2 to 4 weeks. Full-stack marketplaces, custom ERPs, and multi-portal platforms span 6 to 12+ weeks with staged milestones and automated Playwright E2E CI.',
     },
-    {    
+    {
         title: 'q5',
-        question: `How much will a web development project cost?`,
-        answer: `Akanda's starting price for small and simple websites with 4-6 pages is approximately $450. As the number of pages, features, and complexity of the website grows, the range of pricing could be from $1,300 to more than $3,000. I also charge an hourly rate of $50 to $75/hr.`,
-    }
-
-]
+        question: 'How are consulting and custom platform engagements structured?',
+        answer: 'Engagements are scoped around clear architectural milestones—either as fixed-scope platform builds, technical leadership retainers, or dedicated architecture sprints. Submit your project brief or email info@akanda.dev for a tailored proposal.',
+    },
+];

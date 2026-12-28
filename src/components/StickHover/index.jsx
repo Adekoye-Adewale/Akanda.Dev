@@ -1,20 +1,14 @@
-import React, { forwardRef } from 'react';
-// import styles from './styles.module.css';
-import Magnetic from '@/components/magnetic'
+import React from 'react';
+import Magnetic from '@/components/magnetic';
 
-const StickHover = forwardRef(function StickHover(props, ref) {
-    const { children } = props;
-
+export default function StickHover({ children, ref }) {
     return (
         <div>
             <Magnetic>
-                <div className='ccursor' ref={ref}>
+                <div className="ccursor" ref={ref}>
                     {children}
                 </div>
-
             </Magnetic>
         </div>
     );
-});
-
-export default StickHover;
+}

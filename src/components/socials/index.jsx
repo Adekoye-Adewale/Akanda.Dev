@@ -1,9 +1,23 @@
-import { X, Facebook, LinkedIn, Medium, Email, PrintPage, ShareLink } from './shareIcons'
+import {
+    X,
+    Facebook,
+    LinkedIn,
+    Medium,
+    Email,
+    PrintPage,
+    ShareLink,
+} from './shareIcons';
 import SocialIcon from './socialMediaIcons';
-import dynamic from 'next/dynamic';
+import Share from './share';
 
-const Share = dynamic(() => import('./share'), {
-    ssr: false,
-});
-
-export { X, Facebook, LinkedIn, Medium, Email, PrintPage, ShareLink, SocialIcon, Share };
+export {
+    X,
+    Facebook,
+    LinkedIn,
+    Medium,
+    Email,
+    PrintPage,
+    ShareLink,
+    SocialIcon,
+    Share,
+};

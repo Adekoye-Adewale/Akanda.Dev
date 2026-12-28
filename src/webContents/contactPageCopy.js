@@ -1,53 +1,53 @@
 export const ContactPageCopy = {
-    hero: `<span class='hello italic'>Hello </span><span>Let's Connect, Meet,</span><span>Drink, and Work Together.</span>`,
-    cta: `Arrange a meeting`,
+    hero: `<span class='hello italic'>Hello </span><span>Let's Architect, Build,</span><span>and Ship Together.</span>`,
+    cta: 'Schedule a discovery call',
     link: {
-        text: `Arrange a meeting`,
-        href: `/`,
+        text: 'Schedule a discovery call',
+        href: '/contact-website-developer-in-lagos',
     },
-}
+};
 
 export const ContactInfoCopy = {
     Lists: [
         {
-            title: `Email`,
-            text: `***@akanda.dev`,
-            info: `No Spamming😒`,
+            title: 'Email',
+            text: 'info@akanda.dev',
+            info: 'Direct architecture & consulting inquiries',
             link: {
-                href: `mailto:info@akanda.dev`,
-                title: `Akanda Dev business email`
-            }
+                href: 'mailto:info@akanda.dev',
+                title: 'Email info@akanda.dev',
+            },
         },
         {
-            title: `Telephone`,
-            text: `+234 806 7**`,
-            info: `Save the energy, schedule a meeting😎`,
+            title: 'Telephone',
+            text: '+234 806 7**',
+            info: 'Prefer async brief or scheduled call first',
             link: {
-                href: `tel:+2348067355472`,
-                title: `Akanda Dev business number`
-            }
+                href: 'tel:+2348067355472',
+                title: 'Akanda.Dev business phone',
+            },
         },
     ],
-    title: `Connect via Social media`,
+    title: 'Connect Across Channels',
     Socials: [
         {
             url: {
-                href: `/`,
-                title: `AkandaDev YouTube Channel Link`
+                href: 'https://github.com/Adekoye-Adewale',
+                title: 'Adekoye Adewale on GitHub',
             },
             img: {
-                src: `/images/ai-icon.png`,
-                alt: `AkandaDev YouTube Channel Link`,
-                height: `36`,
-                width: `36`,
-            }
-        }
+                src: '/images/ai-icon.png',
+                alt: 'Adekoye Adewale GitHub Profile',
+                height: 36,
+                width: 36,
+            },
+        },
     ],
-    text: `Ready to take your digital presence to the next level? Let's connect and discuss how Akanda.Dev can help you achieve your goals.`
-}
+    text: 'Building a security-first web platform, scaling an engineering team, or modernizing a legacy stack? Share your brief and let us map out the architecture.',
+};
 
 export const ContactCTACopy = {
-    title: `You need a meeting with Akanda today!`,
-    text: `I can help you achieve your goals, whether they involve improving the look and feel of your brand’s website, revamping your website, or strengthening your SEO plan. Reach out to Akanda Dev today to schedule a consultation and start your journey toward digital success.`,
-    btnText: `Make an appointment`,
-}
+    title: 'Ready to ship resilient production software?',
+    text: 'Whether you need a custom ERP, an idempotent fintech marketplace, a zero-downtime headless migration, or Core Web Vitals optimization, reach out today to schedule a technical discovery session.',
+    btnText: 'Schedule a consultation',
+};

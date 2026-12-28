@@ -1,20 +1,22 @@
-import Script from "next/script";
-import { generateMetadata } from './page';
+import Script from 'next/script';
+import { buildProjectSeo } from './page';
 
 export default async function Layout({ children, params }) {
-    const { schema } = await generateMetadata({params});
+    const resolvedParams = await params;
+    const { schema } = await buildProjectSeo(resolvedParams);
+
     return (
         <>
-            <Script
-                id="portfolio-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(schema)
-                }}
-            />
-            <main>
-                {children}
-            </main>
+            {schema && (
+                <Script
+                    id="portfolio-schema"
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(schema),
+                    }}
+                />
+            )}
+            <main>{children}</main>
         </>
     );
 }

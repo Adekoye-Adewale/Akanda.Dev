@@ -30,9 +30,9 @@ export const Facebook = () => {
 export const X = () => {
 
     const handleTwitterShare = () => {
-        const text = encodeURIComponent('Check out this blog from Akanda Dev');
+        const text = encodeURIComponent('Check out this article by Adekoye Adewale (@adekoye_adewale)');
         const url = encodeURIComponent(window.location.href);
-        const twitterShareUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
+        const twitterShareUrl = `https://x.com/intent/tweet?text=${text}&url=${url}`;
         window.open(twitterShareUrl, '_blank');
       };
 

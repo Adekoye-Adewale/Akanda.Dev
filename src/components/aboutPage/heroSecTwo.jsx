@@ -29,7 +29,7 @@ export default function HeroSecTwo() {
                         <div 
                             className={style.list__img__wrap}
                         >
-                            <Image {...list.aboutImg}/>
+                            <Image {...list.aboutImg} alt={list.aboutImg.alt || list.label}/>
                         </div>
                         <div>
                             <Body 

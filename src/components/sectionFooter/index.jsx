@@ -1,73 +1,60 @@
-'use client'
-import React, { useRef } from 'react'
-import { circInOut, motion, useScroll, useTransform } from 'framer-motion'
-import Link from 'next/link'
-import { Body } from '../text'
-import style from './sectionFoot.module.css'
+'use client';
+import React, { useRef } from 'react';
+import { circInOut, motion, useScroll, useTransform } from 'framer-motion';
+import Link from 'next/link';
+import { Body } from '../text';
+import style from './sectionFoot.module.css';
 
 export default function SectionFoot() {
-    
-    const container = useRef();
+    const container = useRef(null);
 
     const { scrollYProgress } = useScroll({
         target: container,
-        offset: ["end 99.5%", "end 90%"]
+        offset: ['end 99.5%', 'end 90%'],
     });
 
-    const y = useTransform(scrollYProgress, [0, 0.5], [ 0, -20]);
-    const opacity = useTransform(scrollYProgress, [0, 0.6], [ 1, 0], { ease: circInOut });
-    const maxHeight = useTransform(scrollYProgress, [0, 1], [ 80, 0], { ease: circInOut });
-    const paddingBottom = useTransform(scrollYProgress, [0, 1], [ 20, 0]);
-    const paddingTop = useTransform(scrollYProgress, [0, 1], [ 20, 0]);
+    const y = useTransform(scrollYProgress, [0, 0.5], [0, -20]);
+    const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0], {
+        ease: circInOut,
+    });
+    const maxHeight = useTransform(scrollYProgress, [0, 1], [80, 0], {
+        ease: circInOut,
+    });
+    const paddingBottom = useTransform(scrollYProgress, [0, 1], [20, 0]);
+    const paddingTop = useTransform(scrollYProgress, [0, 1], [20, 0]);
 
     return (
-        <motion.div 
+        <motion.div
             className={`${style.wrap} sec__foot`}
             ref={container}
             style={{
-                maxHeight, paddingTop, paddingBottom
+                maxHeight,
+                paddingTop,
+                paddingBottom,
             }}
         >
-            <motion.div
-                style={{
-                    opacity,
-                    y
-                }}
-            >
-                <Link 
-                    href={'https://mobile.twitter.com/__akanda__'} 
-                    target={'_blank'}
-                    title={'Twitter Link'}
-                    className={`${style.handle}`}
+            <motion.div style={{ opacity, y }}>
+                <Link
+                    href="https://x.com/adekoye_adewale"
+                    target="_blank"
+                    title="Follow @adekoye_adewale on X"
+                    className={style.handle}
                 >
-                    @__akanda__
+                    @adekoye_adewale
                 </Link>
             </motion.div>
-            <motion.div
-                style={{
-                    opacity,
-                    y
-                }}
-                className={`${style.copy}`}
-            >
-                <Body 
-                    text={"A Creative & Problem Solving Software Engineer From Nigeria"}
-                />
+            <motion.div style={{ opacity, y }} className={style.copy}>
+                <Body text="Senior Full-Stack Software Engineer, Technical Lead & Platform Architect" />
             </motion.div>
-            <motion.div
-                style={{
-                    opacity, y
-                }}
-                className={`${style.github}`}
-            >
-                <Link 
-                    href={''} 
-                    target={'_blank'} 
-                    title={'GitHub Link'}
+            <motion.div style={{ opacity, y }} className={style.github}>
+                <Link
+                    href="https://github.com/Adekoye-Adewale"
+                    target="_blank"
+                    title="Adekoye Adewale on GitHub"
                 >
-                    A Creator of Things On The WorldWideWeb
+                    github.com/Adekoye-Adewale
                 </Link>
-            </motion.div>            
+            </motion.div>
         </motion.div>
-    )
+    );
 }

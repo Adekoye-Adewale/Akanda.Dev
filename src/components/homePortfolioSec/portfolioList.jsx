@@ -99,7 +99,7 @@ const GrowImg = ({ img, url }) => {
             >
                 <LinkArrow/>
             </Link>
-            <Image {...img}/>
+            <Image {...img} alt={img.alt || 'Portfolio preview'}/>
         </motion.div>
     )
 }

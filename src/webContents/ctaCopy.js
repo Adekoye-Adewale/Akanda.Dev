@@ -1,8 +1,8 @@
 export const FooterCTA = {
-    main: `Akanda.Dev specializes in crafting the website of your dreams that captivates your audience and drives results. `,
-    body: `From seamless user experiences to cutting-edge SEO strategies, Akanda's services are tailored to help your business thrive in the digital market. Let's collaborate to transform your online vision into reality and boost your revenue like never before.`,
+    main: 'Architecting security-first web platforms, marketplaces, and headless systems that scale and convert.',
+    body: 'From enterprise ERPs, zero-dependency design systems, and multi-LLM AI pipelines to sub-second storefronts, let us turn your roadmap into production-grade software.',
     link: {
-        href: `/`,
-        text: `connect with akanda`,
-    }
-}
+        href: '/contact-website-developer-in-lagos',
+        text: 'connect with adekoye',
+    },
+};

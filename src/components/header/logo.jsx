@@ -12,6 +12,7 @@ export default function Logo() {
             >
                 <Image
                     {...logoCopy}
+                    alt={logoCopy.alt}
                     className={styles.logo}
                     priority
                 />
