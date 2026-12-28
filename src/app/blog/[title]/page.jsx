@@ -79,6 +79,7 @@ export async function getPost(resolvedParams) {
 
     const articleContents = await client.getEntries({
         content_type: 'blog',
+        include: 3,
     });
 
     const blogContent = articleContents.items.find((item) => {
@@ -225,7 +226,7 @@ export default async function BlogPage({ params }) {
 
     const client = getContentfulClient();
     const allArticlesResponse = client
-        ? await client.getEntries({ content_type: 'blog' })
+        ? await client.getEntries({ content_type: 'blog', include: 3 })
         : { items: [] };
     const allArticles = allArticlesResponse.items.map(processBlogContent);
 

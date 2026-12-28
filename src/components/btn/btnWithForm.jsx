@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ContactForm } from '../forms';
-import { FadeInLeft } from '../ui/enteranceAnimation';
+import { FadeIn } from '../ui/enteranceAnimation';
 import style from './btn.module.css';
 
 const formWrapVariants = {
@@ -62,7 +62,7 @@ export default function BtnWithForm({ text }) {
     const [isActive, setIsActive] = useState(false);
 
     return (
-        <FadeInLeft>
+        <FadeIn>
             <div className={`${style.wrapper} main__wrap`}>
                 <motion.button
                     type="button"
@@ -87,7 +87,7 @@ export default function BtnWithForm({ text }) {
                     </motion.div>
                 </motion.div>
             </div>
-        </FadeInLeft>
+        </FadeIn>
     );
 }
 

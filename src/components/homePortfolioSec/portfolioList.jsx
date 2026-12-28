@@ -1,124 +1,124 @@
-'use client'
-import React,{ useRef } from 'react';
-import { useScroll, useTransform, motion} from 'framer-motion';
+'use client';
+import React, { useRef } from 'react';
+import { useScroll, useTransform, motion } from 'framer-motion';
 import { Body, SubTitle } from '../text';
 import Image from 'next/image';
 import Link from 'next/link';
-import style from "./homePortfolioSec.module.css";
+import style from './homePortfolioSec.module.css';
 
 export default function PortfolioList() {
     const works = [
-    {
-        id: 1001,
-        client:`Mediatek NG`,
-        summary:`A media independent company`,
-        img: {
-            src: `/images/mediatelNG.webp`,
-            alt: `Mediatek NG-A media independent company`,
-            title: `Mediatek NG-A media independent company`,
-            width: `700`,
-            height: `409`,
+        {
+            id: 1001,
+            client: 'Majeurs',
+            summary: 'Multi-currency luxury furniture storefront',
+            img: {
+                src: '/images/majeurs.webp',
+                alt: 'Majeurs: Multi-currency luxury furniture storefront (majeurs.com)',
+                title: 'Majeurs: Multi-Currency Luxury Furniture Storefront',
+                width: 700,
+                height: 409,
+            },
+            url: {
+                href: 'https://majeurs.com/',
+                title: 'Visit Majeurs (majeurs.com)',
+            },
         },
-        url: {
-            href: `https://www.mediatekng.com/`,
-            title: `Click to visit Mediatek NG website`,
+        {
+            id: 1002,
+            client: 'SwingRides',
+            summary: 'Peer-to-peer vehicle rental marketplace',
+            img: {
+                src: '/images/swingrides.webp',
+                alt: 'SwingRides: Peer-to-peer vehicle rental marketplace (swingrides.com)',
+                title: 'SwingRides: Peer-to-Peer Vehicle Marketplace',
+                width: 700,
+                height: 409,
+            },
+            url: {
+                href: 'https://swingrides.com/',
+                title: 'Visit SwingRides (swingrides.com)',
+            },
         },
-    },
-    {
-        id: 1002,
-        client:`Design Glaze`,
-        summary:`uPVC Windows and Doors Installer in United Kingdom`,
-        img: {
-            src: `/images/design-glaze-uk.webp`,
-            alt: `Design Glaze-uPVC Windows and Doors Installer in United Kingdom`,
-            title: `Design Glaze-uPVC Windows and Doors Installer in United Kingdom`,
-            width: `700`,
-            height: `409`,
+        {
+            id: 1003,
+            client: 'Design Glaze',
+            summary: 'uPVC window & door installations in the UK',
+            img: {
+                src: '/images/design-glaze-home.webp',
+                alt: 'Design Glaze: Window and door installation services in the UK (designglaze.com)',
+                title: 'Design Glaze: Window & Door Installations UK',
+                width: 700,
+                height: 409,
+            },
+            url: {
+                href: 'https://designglaze.com/',
+                title: 'Visit Design Glaze (designglaze.com)',
+            },
         },
-        url: {
-            href: `https://designglaze.com/`,
-            title: `Click to visit Design Glaze website`,
-        },
-    },
-    {
-        id: 1003,
-        client:`BLBrand`,
-        summary:`A fashion brand that produces stylish Adire infused with streetwear`,
-        img: {
-            src: `/images/blbrand.webp`,
-            alt: `BLBrand is a fashion brand that produces stylish Adire infused with streetwear to give you a rebrand of Adire in fulfilment of fashion needs.`,
-            title: `BLBrand is a fashion brand that produces stylish Adire infused with streetwear to give you a rebrand of Adire in fulfilment of fashion needs.`,
-            width: `700`,
-            height: `409`,
-        },
-        url: {
-            href: `https://blbrand.shop/`,
-            title: `Click to visit BL Brand website`,
-        },
-    },
-]
+    ];
 
     return (
         <div className={style.list__wrap}>
-            {works.map(( work ) => (
+            {works.map((work) => (
                 <div key={work.id} className={style.list}>
                     <div className={style.copy__wrap}>
-                        <Body text={work.summary}/>
-                        <SubTitle subTitle={work.client}/>
+                        <Body text={work.summary} />
+                        <SubTitle subTitle={work.client} />
                     </div>
-                    <GrowImg 
-                        img={work.img}
-                        url={work.url}
-                    />
+                    <GrowImg img={work.img} url={work.url} />
                 </div>
             ))}
         </div>
-    )
+    );
 }
 
 const GrowImg = ({ img, url }) => {
-
     const el = useRef(null);
     const { scrollYProgress } = useScroll({
         target: el,
-        offset: ['start 0.8', 'end start']
-    })
+        offset: ['start 0.8', 'end start'],
+    });
 
     const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1.3, 0.5]);
-    const radius = useTransform(scrollYProgress, [0, 0.5, 1], [0, 30, 0])
+    const radius = useTransform(scrollYProgress, [0, 0.5, 1], [0, 30, 0]);
 
     return (
-        <motion.div 
+        <motion.div
             ref={el}
-            style={{scale, borderRadius: radius}}
+            style={{ scale, borderRadius: radius }}
             className={style.img__wrap}
-        >            
-            <Link 
-                {...url} 
-                target='_blank'
-            >
-                <LinkArrow/>
+        >
+            <Link {...url} target="_blank">
+                <LinkArrow />
             </Link>
-            <Image {...img} alt={img.alt || 'Portfolio preview'}/>
+            <Image {...img} alt={img.alt || 'Portfolio preview'} />
         </motion.div>
-    )
-}
+    );
+};
 
 const LinkArrow = () => {
-
     const linkEl = useRef(null);
     const { scrollYProgress } = useScroll({
         target: linkEl,
-        offset: ['start 0.9', 'start 0.1']
-    })
+        offset: ['start 0.9', 'start 0.1'],
+    });
 
     const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [0, 180, 359]);
     const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1.5, 0.5]);
-    const x = useTransform(scrollYProgress, [0, 0.5, 1], [`-50%`, `-50%`, `-50%`]);
-    const y = useTransform(scrollYProgress, [0, 0.5, 1], [`-50%`, `-50%`, `-50%`]);
+    const x = useTransform(
+        scrollYProgress,
+        [0, 0.5, 1],
+        ['-50%', '-50%', '-50%']
+    );
+    const y = useTransform(
+        scrollYProgress,
+        [0, 0.5, 1],
+        ['-50%', '-50%', '-50%']
+    );
 
     return (
-        <motion.div 
+        <motion.div
             ref={linkEl}
             style={{
                 scale,
@@ -128,28 +128,28 @@ const LinkArrow = () => {
             }}
             className={style.link_icon__wrap}
         >
-            <svg 
-                width="30" 
-                height="30" 
-                viewBox="0 0 50 50" 
-                fill="none" 
+            <svg
+                width="30"
+                height="30"
+                viewBox="0 0 50 50"
+                fill="none"
                 xmlns="https://www.w3.org/2000/svg"
             >
-                <path 
-                    d="M25 44.25V6.75" 
-                    stroke="#C2C2C2" 
-                    strokeWidth="3" 
-                    strokeLinecap="round" 
+                <path
+                    d="M25 44.25V6.75"
+                    stroke="#C2C2C2"
+                    strokeWidth="3"
+                    strokeLinecap="round"
                     strokeLinejoin="round"
                 />
-                <path 
-                    d="M31.25 13L25 6.75L18.75 13" 
-                    stroke="white" 
-                    strokeWidth="3" 
-                    strokeLinecap="round" 
+                <path
+                    d="M31.25 13L25 6.75L18.75 13"
+                    stroke="white"
+                    strokeWidth="3"
+                    strokeLinecap="round"
                     strokeLinejoin="round"
                 />
             </svg>
         </motion.div>
-    )
-}
+    );
+};

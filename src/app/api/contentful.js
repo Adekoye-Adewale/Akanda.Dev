@@ -44,8 +44,8 @@ export const fetchContent = async () => {
 
         const [entry, articleContents, portfolioContents] = await Promise.all([
             entryPromise,
-            activeClient.getEntries({ content_type: 'blog' }),
-            activeClient.getEntries({ content_type: 'portfolio' }),
+            activeClient.getEntries({ content_type: 'blog', include: 3 }),
+            activeClient.getEntries({ content_type: 'portfolio', include: 3 }),
         ]);
 
         return {

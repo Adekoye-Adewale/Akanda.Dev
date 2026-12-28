@@ -14,17 +14,18 @@
     margin-bottom: 40px;
 }
 .cta__sec{
-    max-width: 1500px;
+    width: 100%;
     margin: auto;
     text-align: center;
 }
 .cta__sec h2{
     margin: auto;
     justify-content: center;
-    max-width: 650px;
+    max-width: 580px;
 }
 .cta__sec p{
-    margin-block: 20px 40px;
+    max-width: 600px;
+    margin: 20px auto 36px;
     text-wrap: balance;
 }
 .cta__sec button{

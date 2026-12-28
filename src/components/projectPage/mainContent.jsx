@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { SubTitle, Title } from '../text'
 import Slider from './slider'
@@ -18,11 +19,36 @@ export default function MainContent({ mainWorksCopy, imgList }) {
     )
 }
 
+const richTextOptions = {
+    renderNode: {
+        'embedded-asset-block': (node) => {
+            const fields = node?.data?.target?.fields;
+            const file = fields?.file;
+            if (!file?.url) return null;
+            const src = file.url.startsWith('//') ? `https:${file.url}` : file.url;
+            const width = file.details?.image?.width || 1200;
+            const height = file.details?.image?.height || 675;
+            const alt = fields?.description || fields?.title || 'Project illustration';
+            return (
+                <figure style={{ margin: '1.5rem 0' }}>
+                    <Image
+                        src={src}
+                        alt={alt}
+                        width={width}
+                        height={height}
+                        style={{ width: '100%', height: 'auto', borderRadius: '10px' }}
+                    />
+                </figure>
+            );
+        },
+    },
+};
+
 const Left = ({ mainWorksCopy }) => {
     const { title, serviceProvided, objectiveSummary, mainService, mainDescription, techList, link } = mainWorksCopy
 
-    const summary = documentToReactComponents(objectiveSummary);
-    const description = documentToReactComponents(mainDescription);
+    const summary = objectiveSummary ? documentToReactComponents(objectiveSummary, richTextOptions) : null;
+    const description = mainDescription ? documentToReactComponents(mainDescription, richTextOptions) : null;
 
     return (
         <div className={style.left__content__sec}>

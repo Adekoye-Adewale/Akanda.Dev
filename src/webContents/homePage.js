@@ -1,19 +1,19 @@
 import Image from 'next/image';
 
-export const homeHero = `<span class='italic'>Architecting</span> <span>security-first platforms </span> <div><span>built</span> <span>for real-world scale</span></div>`;
+export const homeHero = `<span class='italic'>Engineering</span> <span>security-first platforms </span> <div><span>built</span> <span>for real-world scale</span></div>`;
 
 export const HomeContent = {
-    intro: 'Engineering revenue-critical web platforms end-to-end.',
+    intro: 'Building revenue-critical web platforms end-to-end.',
     introAbout:
-        'I architect and ship security-first enterprise ERPs, fintech marketplaces, multi-brand design systems, and multi-LLM AI automation.',
+        'I engineer and ship security-first enterprise ERPs, fintech marketplaces, multi-brand design systems, and multi-LLM AI automation.',
     about:
         'Over 7+ years as a Senior Full-Stack Software Engineer and Technical Lead, I have owned complex digital products from data modeling, defense-in-depth security, and zero-dependency developer tooling to high-converting headless storefronts.',
-    portfolioTitle: 'Production Systems & Selected Architectures',
+    portfolioTitle: 'Production Systems & Selected Work',
     skillTitle:
         'As a Senior Full-Stack Engineer & Platform Architect, I combine defense-in-depth security, resilient data workflows, and zero-useEffect React 19 craftsmanship.',
     skill: [
         {
-            title: 'Enterprise ERPs & Platform Architecture',
+            title: 'Enterprise ERPs & Platform Engineering',
             description:
                 'Multi-role operational platforms built with defense-in-depth RBAC, PostgreSQL RLS, step-up 2FA, and automated E2E verification.',
             since: '2019',
@@ -38,11 +38,11 @@ export const HomeContent = {
         },
     ],
     whyAkanda:
-        'I treat every engagement as revenue-critical infrastructure—aligning system architecture, security boundaries, and user experience directly with measurable business outcomes.',
+        'I treat every engagement as revenue-critical infrastructure, aligning system architecture, security boundaries, and user experience directly with measurable business outcomes.',
     whyAkandaList: [
         {
             title: 'Defense-in-Depth Security',
-            text: 'Zero browser database exposure—enforcing live session checks at the proxy layer, Server Action guards, PostgreSQL Row-Level Security, step-up 2FA, and AES-256-GCM secret encryption.',
+            text: 'Zero browser database exposure, enforcing live session checks at the proxy layer, Server Action guards, PostgreSQL Row-Level Security, step-up 2FA, and AES-256-GCM secret encryption.',
             component: ({ img }) => <Image {...img} alt={img.alt} />,
             img: {
                 src: '/images/High-Quality-Code_adekoye-adewale_Akanda-Dev.png',
@@ -53,7 +53,7 @@ export const HomeContent = {
         },
         {
             title: 'Automated E2E Quality Assurance',
-            text: 'Every critical workflow—from multi-role ERP approvals to marketplace payouts—is backed by Playwright E2E CI pipelines, strict TypeScript contracts, and observability.',
+            text: 'Every critical workflow, from multi-role ERP approvals to marketplace payouts, is backed by Playwright E2E CI pipelines, strict TypeScript contracts, and observability.',
             component: ({ img }) => <Image {...img} alt={img.alt} />,
             img: {
                 src: '/images/opengraphImage.png',
@@ -75,7 +75,7 @@ export const HomeContent = {
         },
         {
             title: 'Zero-Bloat Engineering Discipline',
-            text: 'Clean, deterministic React 19 & Next.js 16 architectures with zero unnecessary reactive effect chains and zero-dependency design system tooling.',
+            text: 'Clean, deterministic React 19 & Next.js 16 codebases with zero unnecessary reactive effect chains and zero-dependency design system tooling.',
             component: ({ img }) => <Image {...img} alt={img.alt} />,
             img: {
                 src: '/images/opengraphImage.png',
@@ -96,7 +96,7 @@ export const HomeContent = {
     cta: {
         title: 'Build With Adekoye',
         description:
-            'Building a high-stakes web platform, modernizing a legacy stack, or scaling an engineering team? I architect and ship production systems engineered for security, speed, and conversion.',
+            'Building a high-stakes web platform, modernizing a legacy stack, or scaling an engineering team? I engineer and ship production systems built for security, speed, and conversion.',
         desc: 'From enterprise ERPs and fintech marketplaces to headless storefronts and multi-LLM automation, let us turn your roadmap into resilient production software.',
     },
 };

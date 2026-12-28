@@ -348,7 +348,7 @@ export default function ContactForm() {
                 {currentStep === 5 && (
                     <>
                         <div className={styles.form__group}>
-                            <label>Additional Message / Architecture Brief</label>
+                            <label>Additional Message / Project Brief</label>
                             <textarea {...register('additionalMessage')} />
                         </div>
                         <div className={styles.form__group}>

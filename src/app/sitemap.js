@@ -25,10 +25,10 @@ export default async function sitemap() {
             priority: 0.9,
         },
         {
-            url: `${siteURL}/about-akanda`,
+            url: `${siteURL}/about-adekoye-adewale`,
             lastModified: now,
             changeFrequency: 'monthly',
-            priority: 0.8,
+            priority: 0.85,
         },
         {
             url: `${siteURL}/contact-website-developer-in-lagos`,

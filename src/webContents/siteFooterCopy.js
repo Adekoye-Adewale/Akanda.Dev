@@ -14,7 +14,7 @@ export const FootCard = [
     {
         pri: `Learn more`,
         sec: `About me`,
-        desc: `See what makes me a standout software engineer.`,
-        link: `/about-akanda`,
+        desc: `Get to know Adekoye Adewale: background, leadership, and life beyond work.`,
+        link: `/about-adekoye-adewale`,
     },
 ]
