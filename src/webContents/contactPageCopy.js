@@ -1,5 +1,5 @@
 export const ContactPageCopy = {
-    hero: `<span class='hello italic'>Hello </span><span>Let's Architect, Build,</span><span>and Ship Together.</span>`,
+    hero: `<span class='hello italic'>Hello </span><span>Let's Engineer, Build,</span><span>and Ship Together.</span>`,
     cta: 'Schedule a discovery call',
     link: {
         text: 'Schedule a discovery call',
@@ -12,7 +12,7 @@ export const ContactInfoCopy = {
         {
             title: 'Email',
             text: 'info@akanda.dev',
-            info: 'Direct architecture & consulting inquiries',
+            info: 'Direct engineering & consulting inquiries',
             link: {
                 href: 'mailto:info@akanda.dev',
                 title: 'Email info@akanda.dev',
@@ -43,7 +43,7 @@ export const ContactInfoCopy = {
             },
         },
     ],
-    text: 'Building a security-first web platform, scaling an engineering team, or modernizing a legacy stack? Share your brief and let us map out the architecture.',
+    text: 'Building a security-first web platform, scaling an engineering team, or modernizing a legacy stack? Share your brief and let us map out the solution.',
 };
 
 export const ContactCTACopy = {

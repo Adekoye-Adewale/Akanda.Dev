@@ -99,33 +99,48 @@ export const ProjectFile = [
 
 export const HomePortfolio = [
     {
-        client:`Mediatek NG`,
-        summary:`A media independent company`,
+        client: 'Majeurs',
+        summary: 'Multi-currency luxury furniture storefront',
         img: {
-            src: `/images/mediatelNG.webp`,
-            alt: `Mediatek NG-A media independent company`,
-            title: `Mediatek NG-A media independent company`,
-            width: `700`,
-            height: `409`,
+            src: '/images/majeurs.webp',
+            alt: 'Majeurs: Multi-currency luxury furniture storefront',
+            title: 'Majeurs: Multi-Currency Luxury Furniture Storefront',
+            width: 700,
+            height: 409,
         },
         url: {
-            href: `https://www.mediatekng.com/`,
-            title: `Click to visit Mediatek NG website`,
+            href: 'https://majeurs.com/',
+            title: 'Visit Majeurs (majeurs.com)',
         },
     },
     {
-        client:`Design Glaze`,
-        summary:`uPVC Windows and Doors Installer in United Kingdom`,
+        client: 'SwingRides',
+        summary: 'Peer-to-peer vehicle rental marketplace',
         img: {
-            src: `/images/mediatelNG.webp`,
-            alt: `Design Glaze-uPVC Windows and Doors Installer in United Kingdom`,
-            title: `Design Glaze-uPVC Windows and Doors Installer in United Kingdom`,
-            width: `700`,
-            height: `409`,
+            src: '/images/swingrides.webp',
+            alt: 'SwingRides: Peer-to-peer vehicle rental marketplace',
+            title: 'SwingRides: Peer-to-Peer Vehicle Marketplace',
+            width: 700,
+            height: 409,
         },
         url: {
-            href: `https://www.mediatekng.com/`,
-            title: `Click to visit Mediatek NG website`,
+            href: 'https://swingrides.com/',
+            title: 'Visit SwingRides (swingrides.com)',
         },
     },
-]
+    {
+        client: 'Design Glaze',
+        summary: 'uPVC window & door installations in the UK',
+        img: {
+            src: '/images/design-glaze-home.webp',
+            alt: 'Design Glaze: Window and door installation services in the UK',
+            title: 'Design Glaze: Window & Door Installations UK',
+            width: 700,
+            height: 409,
+        },
+        url: {
+            href: 'https://designglaze.com/',
+            title: 'Visit Design Glaze (designglaze.com)',
+        },
+    },
+];

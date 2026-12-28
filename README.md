@@ -1,6 +1,6 @@
-# Akanda.Dev — Adekoye Adewale
+# Akanda.Dev: Adekoye Adewale
 
-Official portfolio, engineering case studies, and technical blog of **Adekoye Adewale** (`Akanda.Dev`) — **Senior Full-Stack Software Engineer, Technical Lead & Platform Architect** specializing in **Security-First Enterprise ERPs**, **Fintech Marketplaces**, **Multi-Brand Design Systems**, **Headless Storefronts**, and **Multi-LLM AI Automation**.
+Official portfolio, engineering case studies, and technical blog of **Adekoye Adewale** (`Akanda.Dev`), **Senior Full-Stack Software Engineer, Technical Lead & Platform Architect** specializing in **Security-First Enterprise ERPs**, **Fintech Marketplaces**, **Multi-Brand Design Systems**, **Headless Storefronts**, and **Multi-LLM AI Automation**.
 
 Live site: [https://akanda.dev](https://akanda.dev)
 
@@ -9,7 +9,7 @@ Live site: [https://akanda.dev](https://akanda.dev)
 ## Architecture & Tech Stack
 
 - **Framework:** Next.js 16 (App Router, Dynamic Sitemap & Robots, Server Components)
-- **UI & State Architecture:** React 19 (Strict zero-`useEffect` state architecture — pure render derivation, `useSyncExternalStore`, React 19 ref cleanups, and event-handler side effects)
+- **UI & State Architecture:** React 19 (Strict zero-`useEffect` state architecture: pure render derivation, `useSyncExternalStore`, React 19 ref cleanups, and event-handler side effects)
 - **CMS & Content Delivery:** Contentful Content Delivery API v11 + Rich Text React Renderer (`portfolio` case studies & `blog` articles)
 - **Motion & Smooth Scrolling:** Framer Motion + Lenis
 - **Forms & Lead Capture:** React Hook Form + React Datepicker + Web3Forms + Google reCAPTCHA v3

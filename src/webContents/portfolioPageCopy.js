@@ -1,7 +1,7 @@
 import { fetchContent } from '@/app/api/contentful';
 import { processWorksContent } from '@/app/website-development-projects/[slug]/page';
 
-export const portfolioHero = `<span>Systems architected</span> <span>for high-stakes scale,</span> <span>security & growth</span>`;
+export const portfolioHero = `<span>Systems engineered</span> <span>for high-stakes scale,</span> <span>security & growth</span>`;
 
 export async function getPortfolioWorksList() {
     const content = await fetchContent();

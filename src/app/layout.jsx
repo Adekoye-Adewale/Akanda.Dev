@@ -22,7 +22,7 @@ export const metadata = {
     openGraph: {
         title: 'Adekoye Adewale (Akanda.Dev) — Senior Full-Stack Engineer & Platform Architect',
         description:
-            'Architecting security-first enterprise ERPs, fintech marketplaces, zero-dependency design systems, headless e-commerce, and multi-LLM AI automation.',
+            'Engineering security-first enterprise ERPs, fintech marketplaces, zero-dependency design systems, headless e-commerce, and multi-LLM AI automation.',
         siteName: 'Akanda.Dev',
         images: [
             {
@@ -42,7 +42,7 @@ export const metadata = {
         creator: '@adekoye_adewale',
         title: 'Adekoye Adewale (Akanda.Dev) — Senior Full-Stack Engineer & Platform Architect',
         description:
-            'Architecting security-first enterprise ERPs, fintech marketplaces, design systems, and multi-LLM AI automation.',
+            'Engineering security-first enterprise ERPs, fintech marketplaces, design systems, and multi-LLM AI automation.',
     },
     robots: {
         index: true,

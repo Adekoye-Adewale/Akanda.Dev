@@ -8,8 +8,6 @@ export default function SocialIcon() {
             <Github/>
             <X/>
             <LinkedIn/>
-            <Facebook/>
-            <Telegram/>
         </div>
     )
 }

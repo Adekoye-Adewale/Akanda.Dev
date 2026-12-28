@@ -11,8 +11,13 @@ const nextConfig = {
     async redirects() {
         return [
             {
+                source: '/about-akanda',
+                destination: '/about-adekoye-adewale',
+                permanent: true,
+            },
+            {
                 source: '/about',
-                destination: '/about-akanda',
+                destination: '/about-adekoye-adewale',
                 permanent: true,
             },
             {

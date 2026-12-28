@@ -16,7 +16,7 @@
 .cta__wrap p{
     font-size: 2rem;
     line-height: 150%;
-    letter-spacing: 5%;
+    letter-spacing: normal;
     margin-top: 40px;
 }
 .foot__cards_wrap{

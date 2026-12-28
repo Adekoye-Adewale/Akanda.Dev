@@ -7,7 +7,7 @@ export const Home = {
             name: 'What platforms and engineering engagements do you specialize in?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'I architect and deliver security-first enterprise ERPs, peer-to-peer and multi-vendor fintech marketplaces, multi-brand design systems and CLI tooling, headless e-commerce migrations (Next.js, Sanity, Contentful, WooCommerce), and multi-LLM AI automation workflows.',
+                text: 'I engineer and deliver security-first enterprise ERPs, peer-to-peer and multi-vendor fintech marketplaces, multi-brand design systems and CLI tooling, headless e-commerce migrations (Next.js, Sanity, Contentful, WooCommerce), and multi-LLM AI automation workflows.',
             },
         },
         {
@@ -15,7 +15,7 @@ export const Home = {
             name: 'Can you migrate our existing WordPress or monolithic site to a modern headless stack without losing SEO rankings?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes. I execute zero-downtime migrations from legacy WordPress or WooCommerce setups to Next.js 16 and React 19 backed by Sanity, Contentful, or headless commerce APIs—preserving 100% URL slug parity, 301/308 redirect maps, JSON-LD structured data, and Core Web Vitals.',
+                text: 'Yes. I execute zero-downtime migrations from legacy WordPress or WooCommerce setups to Next.js 16 and React 19 backed by Sanity, Contentful, or headless commerce APIs, preserving 100% URL slug parity, 301/308 redirect maps, JSON-LD structured data, and Core Web Vitals.',
             },
         },
         {
@@ -28,7 +28,7 @@ export const Home = {
         },
         {
             '@type': 'Question',
-            name: 'What is a typical delivery timeline for a platform build or architecture engagement?',
+            name: 'What is a typical delivery timeline for a platform build or engineering engagement?',
             acceptedAnswer: {
                 '@type': 'Answer',
                 text: 'Focused performance overhauls, design system foundations, or marketing storefronts typically ship in 2 to 4 weeks, while full-stack marketplaces, custom ERPs, and multi-portal platforms span 6 to 12+ weeks with staged milestones and automated Playwright E2E CI.',
@@ -43,7 +43,7 @@ export const Home = {
             },
         },
     ],
-    headline: 'Frequently Asked Questions — Adekoye Adewale (Akanda.Dev)',
+    headline: 'Frequently Asked Questions: Adekoye Adewale (Akanda.Dev)',
     description:
         'Senior Full-Stack Software Engineer, Technical Lead & Platform Architect building security-first ERPs, fintech marketplaces, design systems, and AI automation.',
     author: {

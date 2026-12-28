@@ -22,7 +22,7 @@
 }
 .list p{
     font-size: 32px;
-    letter-spacing: 0.1rem;
+    letter-spacing: normal;
     max-width: 600px;
     margin: auto;
 }
@@ -77,7 +77,7 @@
     }
     .list p{
         font-size: 1rem;
-        letter-spacing: 0.06rem;
+        letter-spacing: normal;
         text-wrap: balance;
     }
     .list h3{

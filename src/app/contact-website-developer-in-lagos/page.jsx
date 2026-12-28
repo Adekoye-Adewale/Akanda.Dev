@@ -1,9 +1,9 @@
 import ContactPageContent from '@/components/pages/ContactPageContent';
 
 export const metadata = {
-    title: 'Contact & Architecture Inquiries',
+    title: 'Contact & Engineering Inquiries',
     description:
-        'Engage Adekoye Adewale (Akanda.Dev) for full-stack platform architecture, enterprise ERPs, fintech marketplaces, headless migrations, or technical leadership.',
+        'Engage Adekoye Adewale (Akanda.Dev) for full-stack platform engineering, system architecture, enterprise ERPs, fintech marketplaces, headless migrations, or technical leadership.',
     alternates: {
         canonical: '/contact-website-developer-in-lagos',
     },

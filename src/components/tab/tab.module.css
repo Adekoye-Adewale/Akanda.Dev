@@ -3,13 +3,17 @@
 }
 .tab__box{
     display: grid;
-    gap: 40px;
+    gap: 32px;
 }
 .title__btns__wrap{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
     width: 100%;
+}
+.title__btns__wrap > div{
+    display: flex;
 }
 .active button{
     color: var(--btn-color);
@@ -17,10 +21,14 @@
 }
 .title__btn{
     font-family: "Suisse Neue Medium";
-    font-size: clamp(1.25rem, -0.7763rem + 2.1053vw, 1.75rem);
-    line-height: 100%;
+    font-size: clamp(0.95rem, 0.7rem + 0.55vw, 1.2rem);
+    line-height: 130%;
+    text-wrap: balance;
+    white-space: normal;
+    text-align: center;
+    width: 100%;
     color: var(--btn-border);
-    padding: 16px 32px;
+    padding: 14px 18px;
     border-radius: 5px;
     border: solid 1px var(--btn-border);
     background-color: transparent;
@@ -29,7 +37,7 @@
 .title__btn:hover{
     color: var(--btn-color);
     background-color: var(--btn-border);
-    opacity: .7;
+    opacity: .85;
 }
 .content__boxes__wrap{
     position: relative;
@@ -46,7 +54,7 @@
     justify-content: space-between;
     gap: 40px;
     width: 100%;
-    padding: 60px;
+    padding: 48px;
     border: solid 1px var(--btn-border);
     border-radius: 5px;
     overflow: hidden;
@@ -58,28 +66,20 @@
 .tab__content_box .tab__copy{
     grid-column-end: span 2;
     display: grid;
-    gap: 60px;
+    gap: 40px;
 }
 .tab__copy :is(p, a){
-    font-size: 32px;
-    letter-spacing: 1.6px;
+    font-size: clamp(1.15rem, 0.9rem + 0.9vw, 1.75rem);
+    letter-spacing: normal;
+    line-height: 150%;
 }
 .tab__copy a{
     text-decoration: underline;
 }
-@media (max-width: 1540px) {
-    .title__btn{
-        font-size: clamp(0.875rem, 0.1806rem + 1.1111vw, 1.25rem);
-    }
-}
-@media (max-width: 1000px){
+@media (max-width: 1100px){
     .title__btns__wrap{
-        display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
-    .title__btn{
-        width: 100%;
+        gap: 16px;
     }
 }
 @media (max-width: 768px) {
@@ -96,12 +96,12 @@
     }
     .tab__copy :is(p, a){
         font-size: 16px;
-        letter-spacing: 0.8px;
+        letter-spacing: normal;
     }
 }
 @media (max-width: 680px){
     .title__btns__wrap{
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 12px;
     }
 }

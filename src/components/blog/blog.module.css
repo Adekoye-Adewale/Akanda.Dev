@@ -32,7 +32,7 @@
 :is(.hero__meta__blink,.metadata) span{
     font-size: 2rem;
     line-height: 150%;
-    letter-spacing: 0.1rem;
+    letter-spacing: normal;
 }
 .hero__blinks{
     display: block;
@@ -160,9 +160,26 @@
 }
 .blog__content__wrap a{
     color: var(--gold-600);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 .blog__content__wrap img{
     width: 100%;
+    height: auto;
+}
+.inline__figure{
+    margin: 2.25rem auto;
+    max-width: 960px;
+    width: 100%;
+    line-height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.inline__img{
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
 }
 .blog__content__wrap p{
     margin-block: 1rem;

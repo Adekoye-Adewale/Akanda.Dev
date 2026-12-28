@@ -23,6 +23,10 @@ export function processWorksContent(content) {
     const projectYear = fields?.projectYear
         ? new Date(fields.projectYear)
         : new Date(0);
+    const projectYearNum =
+        fields?.projectYear && !Number.isNaN(projectYear.getTime())
+            ? String(projectYear.getFullYear())
+            : '';
 
     const processedImg = img?.fields?.file?.url
         ? {
@@ -58,7 +62,8 @@ export function processWorksContent(content) {
         status: fields?.status,
         date: projectYear,
         projectYear: projectDate,
-        type: fields?.projectCategory || 'Platform Architecture',
+        year: projectYearNum,
+        type: fields?.projectCategory || 'Platform Engineering',
         projectFramework: fields?.projectFramework || '',
         link: fields?.projectLink || '/',
         agency: fields?.agency || 'Akanda.Dev',
@@ -178,7 +183,7 @@ export async function buildProjectSeo(resolvedParams) {
     const canonicalUrl = `${siteURL}${slug?.href}`;
 
     const metadata = {
-        title: `${title} — Case Study | Adekoye Adewale (Akanda.Dev)`,
+        title: `${title} | Case Study`,
         description,
         alternates: {
             canonical: canonicalUrl,

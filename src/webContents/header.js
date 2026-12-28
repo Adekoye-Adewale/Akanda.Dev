@@ -1,5 +1,5 @@
 export const logoCopy = {
-    alt: 'Akanda.Dev — Adekoye Adewale Logo',
+    alt: 'Akanda.Dev, Adekoye Adewale Logo',
     title: 'Akanda.Dev',
     src: '/akanda_dev.png',
     width: 65,
@@ -13,7 +13,7 @@ export const links = [
     },
     {
         title: 'About',
-        href: '/about-akanda',
+        href: '/about-adekoye-adewale',
     },
     {
         title: 'Projects',
