@@ -45,9 +45,9 @@ export default function Loading() {
             >
                 <div className="loading__contents__inner__wrapper">
                     <div className="facts__wrapper">
-                        {facts.map((fact, index) => (
+                        {facts.map((fact) => (
                             <div
-                                key={index}
+                                key={fact.id}
                                 className="fact__wrapper"
                                 style={{ opacity: fact.opacity }}
                             >
